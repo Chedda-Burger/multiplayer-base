@@ -20,6 +20,7 @@ enum PLAYER_DATA {
 	GADGET,
 	ABILITY,
 	ACTIVE_WEAPON,
+	INVENTORY
 }
 
 enum ERROR_CODES {
@@ -41,5 +42,26 @@ enum WEAPON_ID {
 	SMG12 = 1000,
 	DEAGLE,
 	M191,
+}
+
+
+#region Item system classifications
+
+enum ITEM {
+	NULL =  -1,
+	AK_47,
+	M191,
+	MEDKIT,
+	STICK,
+	STONE
+}
+
+enum ITEM_CLASS {
+	NULL =  -1,
+	PRIMARY_WEAPON,
+	SECONDARY_WEAPON,
+	GADGET,
 	
 }
+
+#endregion

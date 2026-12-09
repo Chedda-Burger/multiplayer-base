@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://bgrsf4ars0t2k" path="res://Scenes/3D/Levels/Re-usables/Envioment.tscn" id="1_fmtgt"]
 [ext_resource type="PackedScene" uid="uid://cpkoj21d21a2h" path="res://Scenes/3D/Actors/Player/playerSpawner.tscn" id="1_jkeh8"]
-[ext_resource type="Environment" uid="uid://kfidut20c74r" path="res://Resources/World Envioments/nightEnvio.tres" id="2_wqv6s"]
 [ext_resource type="PackedScene" uid="uid://3vjhrugabtqb" path="res://Scenes/3D/Decals/Static/streetlight.tscn" id="4_jxoxp"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g7fu1"]
@@ -11,7 +10,10 @@ size = Vector2(100, 100)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fmtgt"]
 points = PackedVector3Array(-50, 0, -50, -50, 0, 50, 50, 0, -50, 50, 0, 50)
 
-[node name="Node" type="Node" unique_id=636399225]
+[node name="Node2" type="Node" unique_id=636399225]
+
+[node name="Node3D" parent="." unique_id=223647769 instance=ExtResource("1_fmtgt")]
+activeSkyBox = 1
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=659479098]
 mesh = SubResource("PlaneMesh_g7fu1")
@@ -20,9 +22,6 @@ mesh = SubResource("PlaneMesh_g7fu1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1297924181]
 shape = SubResource("ConvexPolygonShape3D_fmtgt")
-
-[node name="WorldEnvio" parent="." unique_id=223647769 instance=ExtResource("1_fmtgt")]
-environment = ExtResource("2_wqv6s")
 
 [node name="PlayerSpawner" parent="." unique_id=473352764 instance=ExtResource("1_jkeh8")]
 

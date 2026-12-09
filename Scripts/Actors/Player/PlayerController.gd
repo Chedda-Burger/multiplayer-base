@@ -7,6 +7,8 @@ class_name Player extends CharacterBase
 @onready var visionManager: VisionManager = $VisionManager
 @onready var weaponManager: WeaponManager = $WeaponManager
 @onready var playerHealthManager: PlayerHealthManager = $PlayerHealthManager
+@onready var playerEmoteHandler: PlayerEmoteHandler = $PlayerEmoteHandler
+@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
 
 
 func _ready() -> void:

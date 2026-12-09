@@ -25,25 +25,7 @@ grow_vertical = 2
 script = ExtResource("1_uc6jw")
 
 [node name="DebugUI" type="CanvasLayer" parent="." unique_id=1013096440]
-
-[node name="Health" type="HBoxContainer" parent="DebugUI" unique_id=1616324996]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -28.0
-offset_right = 438.0
-grow_vertical = 0
-
-[node name="HealthBar" type="ColorRect" parent="DebugUI/Health" unique_id=1010039361]
-material = SubResource("ShaderMaterial_n6exp")
-custom_minimum_size = Vector2(300, 22)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="HealthBarText" type="Label" parent="DebugUI/Health" unique_id=711724861]
-layout_mode = 2
-text = "Health: cur/max"
+layer = 2
 
 [node name="LeftVBoxContainer" type="VBoxContainer" parent="DebugUI" unique_id=922441176]
 offset_right = 40.0
@@ -80,3 +62,34 @@ visible = false
 visible = false
 position = Vector2(569, 288)
 texture = ExtResource("4_n6exp")
+
+[node name="GameUi" type="CanvasLayer" parent="." unique_id=1679963816]
+
+[node name="Health" type="HBoxContainer" parent="GameUi" unique_id=1616324996]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -28.0
+offset_right = 438.0
+grow_vertical = 0
+
+[node name="HealthBar" type="ColorRect" parent="GameUi/Health" unique_id=1010039361]
+material = SubResource("ShaderMaterial_n6exp")
+custom_minimum_size = Vector2(300, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HealthBarText" type="Label" parent="GameUi/Health" unique_id=711724861]
+layout_mode = 2
+text = "Health: cur/max"
+
+[node name="Label" type="HBoxContainer" parent="GameUi" unique_id=160234776]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="WeaponIcon" type="TextureRect" parent="GameUi/Label" unique_id=602753858]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameUi/Label" unique_id=753137271]
+layout_mode = 2

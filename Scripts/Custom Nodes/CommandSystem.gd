@@ -14,6 +14,9 @@ func _ready() -> void:
 	register_command(["freecam", "noclip"], _command_player_freecam)
 	register_command(["weapon-help", "help-w"], _command_weapon_help)
 	register_command(["give"], _command_give_player_weapon)
+	register_command(["-e", "emote"], _test_emote)
+	register_command(["-a", "anim"], _test_anim)
+	
 	#register_command(["setHealth"], _command_set_player_health)
 
 
@@ -51,6 +54,15 @@ func call_command_with_args(command : String, args : PackedStringArray) -> void:
 
 
 #region Commands
+
+func _test_emote() -> void:
+	log_text("Running Test Command", Color.CYAN)
+	Global.clientPlayer.playerEmoteHandler.test_emote.rpc()
+
+func _test_anim() -> void:
+	log_text("Running Test Command", Color.CYAN)
+	Global.clientPlayer.playerEmoteHandler.test_anim.rpc()
+	
 
 func _command_help() -> void:
 	log_text("Available commands: \n(Aliases are listed on the same row)", Color.CYAN)

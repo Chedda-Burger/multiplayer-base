@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://cunyxs3eya22j"]
 
 [ext_resource type="Script" uid="uid://bsb5aky4ks3a7" path="res://Scripts/Actors/Player/PlayerController.gd" id="1_nq4pf"]
+[ext_resource type="Script" uid="uid://b3soe237kbhk5" path="res://Scripts/Actors/Player/Handler's/EmoteHandler.gd" id="2_gq8xi"]
 [ext_resource type="Script" uid="uid://citafdrb7wy4s" path="res://Scripts/Actors/Player/Handler's/PlayerInputHandler.gd" id="2_phrvb"]
 [ext_resource type="Script" uid="uid://bd4yrrb6w6vb4" path="res://Scripts/Actors/Player/Handler's/PlayerMovmentController.gd" id="3_lk4yj"]
 [ext_resource type="Script" uid="uid://cqrprdyognihs" path="res://Scripts/Actors/Player/Handler's/PlayerVisionManager.gd" id="4_lk4yj"]
 [ext_resource type="Script" uid="uid://clr3uhptb0bq4" path="res://Scripts/Actors/Player/Handler's/PlayerWeaponManager.gd" id="4_urwc2"]
 [ext_resource type="Script" uid="uid://dfx1o75paot3l" path="res://Scripts/Actors/Player/Handler's/PlayerHealthManager.gd" id="5_xkto7"]
+[ext_resource type="Script" uid="uid://rlimijkib6ok" path="res://Scripts/Actors/Player/Handler's/InventoryHandler.gd" id="6_4b5rw"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g7fu1"]
 
@@ -22,11 +24,118 @@ properties/2/path = NodePath("VisionManager/Head/Camera3D:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
+[sub_resource type="Animation" id="Animation_gq8xi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape3D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y60km"]
+resource_name = "TheoMode"
+length = 21.966667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1, 0.1, 0.1)]
+}
+
+[sub_resource type="Animation" id="Animation_sp5yj"]
+resource_name = "flip"
+length = 0.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 1, 0), Vector3(0, 1.6933498, 0), Vector3(0, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3.1415927, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y60km"]
+_data = {
+&"RESET": SubResource("Animation_gq8xi"),
+&"TheoMode": SubResource("Animation_y60km"),
+&"flip": SubResource("Animation_sp5yj")
+}
+
 [node name="Player" type="CharacterBody3D" unique_id=2042791910 groups=["Players"]]
 collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_nq4pf")
 metadata/_custom_type_script = "uid://c1kgqspsdkcf7"
+
+[node name="PlayerEmoteHandler" type="Node" parent="." unique_id=846210524 node_paths=PackedStringArray("localPlayer")]
+script = ExtResource("2_gq8xi")
+localPlayer = NodePath("..")
+metadata/_custom_type_script = "uid://b3soe237kbhk5"
 
 [node name="InputHandler" type="Node" parent="." unique_id=395879126 node_paths=PackedStringArray("player")]
 script = ExtResource("2_phrvb")
@@ -48,6 +157,10 @@ script = ExtResource("5_xkto7")
 localPlayer = NodePath("..")
 metadata/_custom_type_script = "uid://dfx1o75paot3l"
 
+[node name="PlayerInventoryManager" type="Node" parent="." unique_id=994437647]
+script = ExtResource("6_4b5rw")
+metadata/_custom_type_script = "uid://rlimijkib6ok"
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=210439886]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_g7fu1")
@@ -66,8 +179,15 @@ metadata/_custom_type_script = "uid://cqrprdyognihs"
 [node name="Head" type="Node3D" parent="VisionManager" unique_id=1711151638]
 
 [node name="Camera3D" type="Camera3D" parent="VisionManager/Head" unique_id=761804353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.0753913)
 
 [node name="PlayerUI" type="CanvasLayer" parent="." unique_id=181661168]
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1655217178]
 replication_config = SubResource("SceneReplicationConfig_urwc2")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1343857247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1502130538]
+libraries/ = SubResource("AnimationLibrary_y60km")

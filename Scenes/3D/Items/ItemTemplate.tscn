@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cf5u0f5vefpb5"]
+
+[ext_resource type="Script" uid="uid://e556mvcqtrff" path="res://Scenes/3D/Items/Item.gd" id="1_ywhn2"]
+
+[node name="ItemTemplate" type="RigidBody3D" unique_id=2112720114]
+script = ExtResource("1_ywhn2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=944240228]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1813005997]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1684787649]

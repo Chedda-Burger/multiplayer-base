@@ -34,8 +34,10 @@ func _ready() -> void:
 	}
 	
 	weaponData = {
-		Enum.WEAPON_ID.AK_47 : preload("res://Resources/Weapon System/Primary/ak_47.tres"),
+		Enum.WEAPON_ID.AK_47 : preload("res://Resources/Weapon System/Primary/WeaponData_ak47.tres"),
 	}
+	
+	
 	
 
 

@@ -1,4 +1,3 @@
-@tool
 extends WorldEnvironment
 
 enum WORLD_ENVIO {
