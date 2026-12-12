@@ -46,10 +46,11 @@ func _input(event: InputEvent) -> void:
 func tick() -> void:
 	_update_input_values()
 	_push_updated_input_values()
+	_handle_crouch()
 
 func _update_input_values() -> void:
 	isJumpPressed = Input.is_action_pressed("jump")
-	#isCrouchPressed = Input.is_action_pressed("crouch")
+	isCrouchPressed = Input.is_action_pressed("crouch")
 	#isSprintPressed = Input.is_action_pressed("sprint")
 	#isDashPressed = Input.is_action_just_pressed("dash")
 	moveDir = Input.get_vector("left", "right", "forward", "backward")
@@ -83,3 +84,6 @@ func _push_updated_input_values() -> void:
 	#player.ui.isBackPressed = isBackPressed
 	#player.ui.isEnterPressed = isEnterPressed
 	#player.ui.toggleChat = toggleChat
+
+func _handle_crouch() -> void:
+	pass

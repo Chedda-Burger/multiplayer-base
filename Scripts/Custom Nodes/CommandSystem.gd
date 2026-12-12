@@ -16,6 +16,10 @@ func _ready() -> void:
 	register_command(["give"], _command_give_player_weapon)
 	register_command(["-e", "emote"], _test_emote)
 	register_command(["-a", "anim"], _test_anim)
+	register_command(["-b", "boogy", "boggy"], _boogy)
+	register_command(["-c", "crouch"], test_crouch)
+	
+	
 	
 	#register_command(["setHealth"], _command_set_player_health)
 
@@ -57,11 +61,21 @@ func call_command_with_args(command : String, args : PackedStringArray) -> void:
 
 func _test_emote() -> void:
 	log_text("Running Test Command", Color.CYAN)
-	Global.clientPlayer.playerEmoteHandler.test_emote.rpc()
+	Global.clientPlayer.playerAnimHandler.test_emote.rpc()
 
 func _test_anim() -> void:
 	log_text("Running Test Command", Color.CYAN)
-	Global.clientPlayer.playerEmoteHandler.test_anim.rpc()
+	Global.clientPlayer.playerAnimHandler.test_anim.rpc()
+	
+
+func test_crouch() -> void:
+	log_text("Crouching", Color.CYAN)
+	Global.clientPlayer.playerAnimHandler.toggle_crouch()
+
+
+func _boogy() -> void:
+	log_text("Watch these dance moves", Color.CYAN)
+	Global.clientPlayer.playerAnimHandler.emote_boogy_mode.rpc()
 	
 
 func _command_help() -> void:
