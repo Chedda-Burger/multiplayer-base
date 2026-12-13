@@ -27,34 +27,45 @@ offset_bottom = 60.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1505377092]
+[node name="MapSelect" type="HBoxContainer" parent="VBoxContainer" unique_id=1505377092]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1335412072]
+[node name="Label" type="Label" parent="VBoxContainer/MapSelect" unique_id=1335412072]
 layout_mode = 2
 text = "Map: "
 
-[node name="Map" type="OptionButton" parent="VBoxContainer/HBoxContainer" unique_id=866651488]
+[node name="Map" type="OptionButton" parent="VBoxContainer/MapSelect" unique_id=866651488]
 layout_mode = 2
 
-[node name="SpawnPlayerHBox" type="HBoxContainer" parent="VBoxContainer" unique_id=868133919]
+[node name="EnvoimentSelect" type="HBoxContainer" parent="VBoxContainer" unique_id=1943076788]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/SpawnPlayerHBox" unique_id=1425906704]
+[node name="Label" type="Label" parent="VBoxContainer/EnvoimentSelect" unique_id=164163752]
+layout_mode = 2
+text = "Envoiment:"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/EnvoimentSelect" unique_id=326401894]
+layout_mode = 2
+
+[node name="SpawnPlayer" type="HBoxContainer" parent="VBoxContainer" unique_id=868133919]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/SpawnPlayer" unique_id=1425906704]
 layout_mode = 2
 text = "Spawn Host Player: "
 
-[node name="CheckButton" type="CheckButton" parent="VBoxContainer/SpawnPlayerHBox" unique_id=1527696487]
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/SpawnPlayer" unique_id=1527696487]
+layout_mode = 2
+button_pressed = true
+
+[node name="Port" type="HBoxContainer" parent="VBoxContainer" unique_id=232911170]
 layout_mode = 2
 
-[node name="PortHBox" type="HBoxContainer" parent="VBoxContainer" unique_id=232911170]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBoxContainer/PortHBox" unique_id=1821068242]
+[node name="Label" type="Label" parent="VBoxContainer/Port" unique_id=1821068242]
 layout_mode = 2
 text = "Port: "
 
-[node name="PortInput" type="LineEdit" parent="VBoxContainer/PortHBox" unique_id=346612243]
+[node name="PortInput" type="LineEdit" parent="VBoxContainer/Port" unique_id=346612243]
 layout_mode = 2
 text = "39286"
 

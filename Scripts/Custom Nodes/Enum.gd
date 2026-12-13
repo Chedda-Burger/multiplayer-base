@@ -33,6 +33,14 @@ enum MAPS {
 	MAIN
 }
 
+enum WORLD_ENVIO {
+	MORNING = 0,
+	DAY = 1,
+	NIGHT = 2,
+	SPACE = 3,
+	ALIEN = 4
+}
+
 enum WEAPON_ID {
 	AK_47,
 	P90,

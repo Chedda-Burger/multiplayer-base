@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bgrsf4ars0t2k" path="res://Scenes/3D/Levels/Re-usables/Envioment.tscn" id="1_fmtgt"]
 [ext_resource type="PackedScene" uid="uid://cpkoj21d21a2h" path="res://Scenes/3D/Actors/Player/playerSpawner.tscn" id="1_jkeh8"]
+[ext_resource type="Environment" uid="uid://btx2w8nu6etc8" path="res://Resources/World Envioments/dayEnvio.tres" id="2_jxoxp"]
 [ext_resource type="Texture2D" uid="uid://cy8njyvt2bdgs" path="res://Assets/2D/kenney_prototype-textures/PNG/Dark/texture_08.png" id="2_wqv6s"]
 [ext_resource type="PackedScene" uid="uid://3vjhrugabtqb" path="res://Scenes/3D/Decals/Static/streetlight.tscn" id="4_jxoxp"]
 
@@ -18,7 +19,7 @@ points = PackedVector3Array(-50, 0, -50, -50, 0, 50, 50, 0, -50, 50, 0, 50)
 [node name="Node2" type="Node" unique_id=636399225]
 
 [node name="Node3D" parent="." unique_id=223647769 instance=ExtResource("1_fmtgt")]
-activeSkyBox = 2
+environment = ExtResource("2_jxoxp")
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=659479098]
 material_override = SubResource("StandardMaterial3D_jxoxp")

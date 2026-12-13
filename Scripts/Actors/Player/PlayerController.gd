@@ -7,9 +7,9 @@ class_name Player extends CharacterBase
 @onready var visionManager: VisionManager = $VisionManager
 @onready var weaponManager: WeaponManager = $WeaponManager
 @onready var playerHealthManager: PlayerHealthManager = $PlayerHealthManager
-@onready var playerAnimHandler: PlayerAnimationHandler = $PlayerAnimHandler
-@onready var animationPlayer: AnimationPlayer = $AnimationPlayer
-@onready var animationTree: AnimationTree = $AnimationTree
+
+
+
 
 
 func _ready() -> void:
@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	movementController.tick(delta)
 	
 	ui.tick()
-	playerAnimHandler.tick()
+	
 
 func _instantiate_UI() -> void:
 	var uiScene = preload("res://Scenes/2D/Player/PlayerUi.tscn")

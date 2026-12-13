@@ -6,7 +6,6 @@
 [node name="Node3D" type="WorldEnvironment" unique_id=223647769]
 environment = ExtResource("1_2wvah")
 script = ExtResource("1_wm5lh")
-activeSkyBox = 4
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=934387605]
 visible = false

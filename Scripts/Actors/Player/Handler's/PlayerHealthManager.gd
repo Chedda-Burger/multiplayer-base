@@ -14,7 +14,8 @@ func setup() -> void:
 	localPlayer.ui.update_healthbar(curHealth, maxHealth)
 	
 
-##Please do not remove this 🥺🥺
+##Please do not remove this 🥺
+##You wont take damge if you do 🥲
 func update_health(newHealth : float) -> void:
 	curHealth = newHealth
 	localPlayer.ui.update_healthbar(curHealth, maxHealth)

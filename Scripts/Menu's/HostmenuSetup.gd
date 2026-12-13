@@ -3,15 +3,17 @@ extends Control
 @export var menuController: MainMenu
 @onready var hostButton: Button = $VBoxContainer/HostButton
 
-@onready var portInput: LineEdit = $VBoxContainer/PortHBox/PortInput
-@onready var checkButton: CheckButton = $VBoxContainer/SpawnPlayerHBox/CheckButton
+@onready var portInput: LineEdit = $VBoxContainer/Port/PortInput
+@onready var checkButton: CheckButton = $VBoxContainer/SpawnPlayer/CheckButton
 
-@onready var mapSelector: OptionButton = $VBoxContainer/HBoxContainer/Map
+@onready var mapSelector: OptionButton = $VBoxContainer/MapSelect/Map
 
 var mapNames: Dictionary[Enum.MAPS, String] = {
 	Enum.MAPS.DEV : "Dev Level",
 	Enum.MAPS.MAIN : "Main Level"
 }
+
+var envoimentNames: Dictionary[Enum.WORLD_ENVIO, String]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
