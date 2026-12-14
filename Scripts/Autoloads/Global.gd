@@ -10,12 +10,14 @@ const primaryWeapons: Array[Enum.WEAPON_ID] = [
 	Enum.WEAPON_ID.AR_15,
 ]
 
+
 const secondaryWeapons: Array[Enum.WEAPON_ID] = [
 	Enum.WEAPON_ID.DEAGLE ,
 	Enum.WEAPON_ID.SMG12 ,
 	Enum.WEAPON_ID.M191 ,
 	#Enum.WEAPON_ID. ,
 ]
+
 
 var levels: Dictionary[Enum.MAPS, PackedScene]
 var weaponData: Dictionary[Enum.WEAPON_ID, WeaponData]
@@ -39,6 +41,7 @@ func _ready() -> void:
 		Enum.WEAPON_ID.AK_47 : preload("res://Resources/Weapon System/Primary/WeaponData_ak47.tres"),
 	}
 	
+	changeEnvio.emit(null)
 	
 	
 

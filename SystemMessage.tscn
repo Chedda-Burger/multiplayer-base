@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rnt3man7mim7"]
 
-[ext_resource type="Script" uid="uid://dk2k5gnnh6pht" path="res://Scripts/Custom Nodes/SystemMessage.gd" id="1_jfi7j"]
+[ext_resource type="Script" uid="uid://dk2k5gnnh6pht" path="res://Scripts/Custom Classes/SystemMessage.gd" id="1_jfi7j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfi7j"]
 content_margin_left = 0.0

@@ -1,13 +1,19 @@
 class_name CommandHandler extends Node
 
+const NETWORK_COMMAND_HANDLER = preload("uid://4ufqloh7gpql")
 
 var clientCommands: Dictionary[String, Callable] = {}
 var cmdAliases: PackedStringArray = []
 var UIHandler: Panel
+var networkCommandHandler: NetworkCommandHandler
 
 
 func _ready() -> void:
 	Global.commandHandler = self
+	
+	networkCommandHandler = NETWORK_COMMAND_HANDLER.new()
+	networkCommandHandler.localClientCommandHandler = self
+	add_child(networkCommandHandler)
 	
 	register_command(["help"], _command_help)
 	register_command(["tp", "teleport"], _command_player_teleport)
@@ -15,7 +21,8 @@ func _ready() -> void:
 	register_command(["weapon-help", "help-w"], _command_weapon_help)
 	register_command(["give"], _command_give_player_weapon)
 	register_command(["-m", "toggle-mouse"], _command_toggle_mouse)
-	
+	register_command(["-env", "change-env"], _command_change_environment)
+	register_command(["verify-self"], _command_verify_user)
 	
 	
 	#register_command(["setHealth"], _command_set_player_health)
@@ -62,6 +69,7 @@ func call_command_with_args(command : String, args : PackedStringArray) -> void:
 func _test_emote() -> void:
 	log_text("Running Test Command", Color.CYAN)
 	Global.clientPlayer.playerAnimHandler.test_emote.rpc()
+
 
 func _command_toggle_mouse() -> void:
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -123,5 +131,50 @@ func _command_give_player_weapon(args : PackedStringArray) -> void:
 func _command_set_player_health(_args : PackedStringArray) -> void:
 	pass
 
+
+func _command_change_environment(args : PackedStringArray) -> void:
+	var value: String = args[0]
+	
+	if Tools.check_string_for_numbers(value):
+		var newEnv: int = int(value)
+		for envKey in Enum.WORLD_ENVIO:
+			var env: Enum.WORLD_ENVIO = Enum.WORLD_ENVIO[envKey]
+			
+			if newEnv == env:
+				Global.changeEnvio.emit(env)
+				log_text("Changing envioment to " + str(envKey), Color.CYAN)
+				return
+	else:
+		value = value.to_lower()
+		match(value):
+			"morning":
+				Global.changeEnvio.emit(Enum.WORLD_ENVIO.MORNING)
+				log_text(str("Changing envioment to ", value), Color.CYAN)
+				return
+			"day", "midday", "daytime":
+				Global.changeEnvio.emit(Enum.WORLD_ENVIO.DAY)
+				log_text(str("Changing envioment to ", value), Color.CYAN)
+				return
+			"night":
+				Global.changeEnvio.emit(Enum.WORLD_ENVIO.NIGHT)
+				log_text(str("Changing envioment to ", value), Color.CYAN)
+				return
+			"space":
+				Global.changeEnvio.emit(Enum.WORLD_ENVIO.SPACE)
+				log_text(str("Changing envioment to ", value), Color.CYAN)
+				return
+			"alien":
+				Global.changeEnvio.emit(Enum.WORLD_ENVIO.ALIEN)
+				log_text(str("Changing envioment to ", value), Color.CYAN)
+				return
+		
+	log_text(str("Invalid envioment selected. Please try Again"), Color.RED)
+
+
+func _command_verify_user(args : PackedStringArray) -> void:
+	var pw: String = args[0]
+	
+	networkCommandHandler.verify_user(pw)
+	
 
 #endregion

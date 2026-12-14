@@ -6,6 +6,7 @@ class_name Item extends RigidBody3D
 
 
 func collect(player : Player) -> void:
-	player.
+	player.playerInventoryManager.add_item(itemId)
 
-func load_item_data(item : Global.)
+func load_item_data(item) -> void:
+	pass

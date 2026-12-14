@@ -7,6 +7,7 @@ class_name Player extends CharacterBase
 @onready var visionManager: VisionManager = $VisionManager
 @onready var weaponManager: WeaponManager = $WeaponManager
 @onready var playerHealthManager: PlayerHealthManager = $PlayerHealthManager
+@onready var playerInventoryManager: PlayerInventoryManager = $PlayerInventoryManager
 
 
 

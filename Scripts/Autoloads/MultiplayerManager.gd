@@ -1,12 +1,15 @@
+@warning_ignore_start("unused_signal")
+
+
 extends Node
 
-@warning_ignore_start("unused_signal")
 
 signal serverSettingsConfirmed(level : Enum.MAPS)
 signal chatRecieved(chat : String)
 signal updateSharedPlayerData(data : Dictionary)
 
 const SERVER_PORT: int = 39286
+const SERVER_PASSWORD: String = "ecced63b15093fb8aca0a6c0b3a6f70b69768f4290eec7d43ed195fbb7fe5067"
 
 var serverDamageMulti: float = 1.0
 var commandStarter: String 
