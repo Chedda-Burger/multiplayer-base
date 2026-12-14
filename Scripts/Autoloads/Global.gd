@@ -1,5 +1,7 @@
 extends Node
 
+signal changeEnvio(newEnvio : Enum.WORLD_ENVIO)
+
 const primaryWeapons: Array[Enum.WEAPON_ID] = [
 	Enum.WEAPON_ID.AK_47,
 	Enum.WEAPON_ID.P90,

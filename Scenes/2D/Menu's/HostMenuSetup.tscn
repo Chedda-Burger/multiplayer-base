@@ -44,7 +44,7 @@ layout_mode = 2
 layout_mode = 2
 text = "Envoiment:"
 
-[node name="OptionButton" type="OptionButton" parent="VBoxContainer/EnvoimentSelect" unique_id=326401894]
+[node name="Envoiment" type="OptionButton" parent="VBoxContainer/EnvoimentSelect" unique_id=326401894]
 layout_mode = 2
 
 [node name="SpawnPlayer" type="HBoxContainer" parent="VBoxContainer" unique_id=868133919]

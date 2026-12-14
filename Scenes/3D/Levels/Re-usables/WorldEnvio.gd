@@ -1,5 +1,5 @@
 @tool
-extends WorldEnvironment
+class_name GameWorldEnvionment extends WorldEnvironment
 
 var loadedWorldEnvios: Dictionary[Enum.WORLD_ENVIO, Environment] = {
 	Enum.WORLD_ENVIO.MORNING : preload("uid://lmn1xhxlak3g"),
@@ -10,16 +10,14 @@ var loadedWorldEnvios: Dictionary[Enum.WORLD_ENVIO, Environment] = {
 }
 
 
-@export var activeSkyBox: Enum.WORLD_ENVIO = Enum.WORLD_ENVIO.NIGHT:
+@export var activeSkyBox: Enum.WORLD_ENVIO:
 	set(value):
-		editor_rotate(value)
+		_change_enviroment(value)
+		activeSkyBox = value
 
 
 func _ready() -> void:
-	environment = loadedWorldEnvios[activeSkyBox]
-	
+	Global.changeEnvio.connect(_change_enviroment)
 
-func editor_rotate(envio) -> void:
-	if loadedWorldEnvios[envio] != null:
-		environment = loadedWorldEnvios[envio]
-	
+func _change_enviroment(envio : Enum.WORLD_ENVIO) -> void:
+	environment = loadedWorldEnvios[envio]

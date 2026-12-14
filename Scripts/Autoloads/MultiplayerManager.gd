@@ -40,17 +40,26 @@ func spawn_player() -> bool:
 func start_server(data : Dictionary) -> void:
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	var err: Error = peer.create_server(SERVER_PORT)
+	
 	var level: Enum.MAPS = data[Enum.SERVER_DATA.LEVEL]
 	var spawnPlayer: bool = data[Enum.SERVER_DATA.SPAWN_PLAYER]
 	var port: int = data[Enum.SERVER_DATA.PORT]
+	var enviroment: Enum.WORLD_ENVIO = data[Enum.SERVER_DATA.ENVIROMENT]
 	
 	print("Level is ", level)
+	
 	
 	serverData = {
 		Enum.SERVER_DATA.LEVEL : level,
 		Enum.SERVER_DATA.SPAWN_PLAYER : spawnPlayer,
 		Enum.SERVER_DATA.PORT : port,
+		Enum.SERVER_DATA.ENVIROMENT : enviroment
 	}
+	
+	serverData[Enum.SERVER_DATA.USED_USERNAMES] = ["N/A"]
+	
+	
+	print(serverData)
 	
 	if err != OK:
 		var errCode: Enum.ERROR_CODES = Enum.ERROR_CODES.ERR_FAILED_TO_START_SERVER
@@ -60,6 +69,7 @@ func start_server(data : Dictionary) -> void:
 	multiplayer.multiplayer_peer = peer
 	commandStarter = Global.create_command_starter()
 	serverSettingsConfirmed.emit(level)
+	Global.changeEnvio.emit(enviroment)
 	
 	print("Server started on port ", SERVER_PORT)
 	print("Command starter: ", commandStarter)
@@ -89,7 +99,13 @@ func _server_handle_player_join(peerId : int) -> void:
 	if !multiplayer.is_server():
 		multiplayer.peer_connected.disconnect(_server_handle_player_join)
 		return
+	
+	var data: Dictionary[Enum.SERVER_DATA, Variant] = {
+		Enum.SERVER_DATA.ENVIROMENT : serverData[Enum.SERVER_DATA.ENVIROMENT]
+	}
+	
 	create_player_data(peerId)
+	_sync_game_data.rpc_id(peerId, data)
 
 func _server_handle_player_leave(peerId : int) -> void:
 	if !multiplayer.is_server():
@@ -153,6 +169,11 @@ func player_reload() -> void:
 	await get_tree().create_timer(reloadTime - 0.5).timeout
 
 
+@rpc("authority", "call_remote", "reliable")
+func _sync_game_data(data : Dictionary[Enum.SERVER_DATA, Variant]) -> void:
+	var worldEnvio: int = data[Enum.SERVER_DATA.ENVIROMENT]
+	
+	Global.changeEnvio.emit(worldEnvio)
 
 
 ##Please do not remove this
