@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://oyx0wfpfk4yx"]
 
-[ext_resource type="Script" uid="uid://dawexk40grut1" path="res://Scripts/RandomItemSpawner.gd" id="1_4a7te"]
+[ext_resource type="Script" uid="uid://dawexk40grut1" path="res://Scripts/Item System/RandomItemSpawner.gd" id="1_4a7te"]
 
 [node name="RandomItemGen" type="Node" unique_id=283830624]
 script = ExtResource("1_4a7te")

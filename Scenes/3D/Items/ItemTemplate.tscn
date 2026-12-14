@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cf5u0f5vefpb5"]
 
-[ext_resource type="Script" uid="uid://e556mvcqtrff" path="res://Scenes/3D/Items/Item.gd" id="1_ywhn2"]
+[ext_resource type="Script" uid="uid://e556mvcqtrff" path="res://Scripts/Item System/Item.gd" id="1_ywhn2"]
 
 [node name="ItemTemplate" type="RigidBody3D" unique_id=2112720114]
 script = ExtResource("1_ywhn2")

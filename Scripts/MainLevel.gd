@@ -28,8 +28,10 @@ func _spawn_new_level(newLevel : Enum.MAPS = Enum.MAPS.DEV) -> void:
 	%LevelContainer.add_child(levelScene.instantiate())
 	
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("authority", "call_local", "reliable")
 func request_bullet_decal_spawn(position : Vector3, normal : Vector3, parentPath : NodePath) -> void:
+	if DisplayServer.get_name() == "headless": return ##don't spawn the decal if the server is in headless mode (it does not display anything. it is just a blank screen or not visible at all sometimes but must be manually enabled)
+	
 	_spawn_bullet_decal(position, normal, parentPath)
 
 

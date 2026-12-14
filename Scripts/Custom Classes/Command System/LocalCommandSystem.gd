@@ -25,7 +25,7 @@ func _ready() -> void:
 	register_command(["verify-self"], _command_verify_user)
 	
 	
-	#register_command(["setHealth"], _command_set_player_health)
+	register_command(["set-health"], _command_set_player_health)
 
 
 
@@ -128,8 +128,8 @@ func _command_give_player_weapon(args : PackedStringArray) -> void:
 		log_text(str("Unkown weapon: ", newWeapon), Color.RED)
 
 
-func _command_set_player_health(_args : PackedStringArray) -> void:
-	pass
+func _command_set_player_health(args : PackedStringArray) -> void:
+	networkCommandHandler.change_health.rpc_id(1, 0)
 
 
 func _command_change_environment(args : PackedStringArray) -> void:
@@ -171,10 +171,14 @@ func _command_change_environment(args : PackedStringArray) -> void:
 	log_text(str("Invalid envioment selected. Please try Again"), Color.RED)
 
 
-func _command_verify_user(args : PackedStringArray) -> void:
-	var pw: String = args[0]
+func _command_verify_user() -> void:
+	var pw: String = await UIHandler.prompt_for_password()
 	
-	networkCommandHandler.verify_user(pw)
+	if pw.sha256_text() == MultiplayerManager.SERVER_PASSWORD:
+		networkCommandHandler.verify_user.rpc_id(1, pw)
+		log_text("Password has been accepted.", Color.WEB_GREEN)
+	else:
+		log_text("Invalid Password. Please run the command again", Color.RED)
 	
 
 #endregion

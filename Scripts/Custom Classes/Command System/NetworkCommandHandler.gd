@@ -5,13 +5,26 @@ class_name NetworkCommandHandler extends Node
 
 func log_text(text: String, colour : Color) -> void:
 	localClientCommandHandler.log_text(text, colour)
+	print(text)
 
 
-@rpc("any_peer", "call_remote", "reliable")
+@rpc("any_peer", "call_local", "reliable")
 func verify_user(pw : String) -> void:
 	var hashedPW: String = pw.sha256_text()
 	var requestFrom: int = multiplayer.get_remote_sender_id()
 	
 	
 	if hashedPW == MultiplayerManager.SERVER_PASSWORD:
-		MultiplayerManager.serverData[Enum.PLAYER_DATA.COMMAND_ACCESS] = true
+		MultiplayerManager.serverStoredPlayerData[requestFrom][Enum.PLAYER_DATA.COMMAND_ACCESS] = true
+		print("password Accepted from client ", requestFrom)
+		
+
+@rpc("any_peer", "call_local", "reliable")
+func change_health(newHealth : float) -> void:
+	var requestFrom: int = multiplayer.get_remote_sender_id()
+	
+	if Tools.client_have_permissions(requestFrom):
+		print("yes")
+	else:
+		print("no")
+	

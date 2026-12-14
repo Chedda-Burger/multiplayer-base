@@ -61,7 +61,6 @@ func start_server(data : Dictionary) -> void:
 	
 	serverData[Enum.SERVER_DATA.USED_USERNAMES] = ["N/A"]
 	
-	
 	print(serverData)
 	
 	if err != OK:
@@ -73,6 +72,11 @@ func start_server(data : Dictionary) -> void:
 	commandStarter = Global.create_command_starter()
 	serverSettingsConfirmed.emit(level)
 	Global.changeEnvio.emit(enviroment)
+	
+	print(spawnPlayer)
+	
+	if spawnPlayer:
+		create_player_data(1)
 	
 	print("Server started on port ", SERVER_PORT)
 	print("Command starter: ", commandStarter)
@@ -94,8 +98,21 @@ func create_player_data(peerId : int) -> void:
 	serverStoredPlayerData[peerId] = {
 		Enum.PLAYER_DATA.HEALTH : 100,
 		Enum.PLAYER_DATA.LIFE_ID : 0,
-		Enum.PLAYER_DATA.ACTIVE_WEAPON : Enum.WEAPON_ID.AK_47
+		Enum.PLAYER_DATA.KILLS : 0,
+		Enum.PLAYER_DATA.DEATHS : 0,
+		Enum.PLAYER_DATA.SCORE : 0,
+		
+		Enum.PLAYER_DATA.COMMAND_ACCESS : false,
+		
+		Enum.PLAYER_DATA.USERNAME : "N/A",
+		
+		Enum.PLAYER_DATA.ACTIVE_WEAPON : Enum.WEAPON_ID.AK_47,
+		Enum.PLAYER_DATA.PRIMARY_WEAPON : Enum.WEAPON_ID.AK_47,
+		Enum.PLAYER_DATA.SECONDARY_WEAPON : Enum.WEAPON_ID.SMG12,
 	}
+	
+	print("created data for player with id: ", peerId, " data = ", serverStoredPlayerData)
+	
 
 
 func _server_handle_player_join(peerId : int) -> void:
@@ -129,7 +146,7 @@ func _handle_player_hit(shootingPlayerId : int, hitPlayerId : int) -> void:
 	set_player_server_data(hitPlayerId, hitPlayerNewHealth, Enum.PLAYER_DATA.HEALTH)
 	update_health.rpc_id(hitPlayerId, hitPlayerNewHealth)
 
-@rpc("any_peer", "call_remote", "unreliable")
+@rpc("any_peer", "call_local", "unreliable")
 func player_request_weapon_change(newWeapon : Enum.WEAPON_ID) -> void:
 	if !Enum.WEAPON_ID.find_key(newWeapon): print("code fails here line 102"); return
 	if !Global.weaponData.has(newWeapon): print("code fails here line 103"); return
@@ -159,8 +176,6 @@ func server_handle_hit() -> void:
 		var hitObjectPath: NodePath = get_path_to(collider)
 		
 		Global.gameController.request_bullet_decal_spawn.rpc(hitPosition, hitNormal, hitObjectPath)
-	
-	#print("Server Weapon HitScan Results: ", results)
 
 @rpc("any_peer", "call_remote", "reliable")
 func player_reload() -> void:

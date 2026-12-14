@@ -7,3 +7,8 @@ static func check_string_for_numbers(string : String) -> bool:
 	var result: bool = strLength == intValueAsString.length()
 	
 	return result
+
+
+static func client_have_permissions(playerId : int) -> bool:
+	var result: bool = MultiplayerManager.serverStoredPlayerData[playerId][Enum.PLAYER_DATA.COMMAND_ACCESS]
+	return result

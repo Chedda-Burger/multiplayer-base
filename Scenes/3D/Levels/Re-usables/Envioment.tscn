@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgrsf4ars0t2k"]
 
 [ext_resource type="Environment" uid="uid://diwnbi45nw36r" path="res://Resources/World Envioments/AlienEnvio.tres" id="1_2wvah"]
-[ext_resource type="Script" uid="uid://dn02rrwxxt2yh" path="res://Scenes/3D/Levels/Re-usables/WorldEnvio.gd" id="1_wm5lh"]
+[ext_resource type="Script" uid="uid://dn02rrwxxt2yh" path="res://Scripts/Custom Classes/WorldEnvio.gd" id="1_wm5lh"]
 
 [node name="Node3D" type="WorldEnvironment" unique_id=223647769]
 environment = ExtResource("1_2wvah")
