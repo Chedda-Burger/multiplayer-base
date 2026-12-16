@@ -25,6 +25,7 @@ var weaponData: Dictionary[Enum.WEAPON_ID, WeaponData]
 var PlayerStartingHealth: float = 100
 var mouseSens: float = 0.002
 
+#Key world nodes
 var gameController: GameController 
 var commandHandler: CommandHandler
 var clientPlayer: Player
