@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bwdt4nq8pr5ke" path="res://Scenes/2D/Menu's/ClientMenu.tscn" id="2_eiy7p"]
 [ext_resource type="PackedScene" uid="uid://gotmx7hx0o7l" path="res://Scenes/2D/Menu's/SettingsMenu.tscn" id="4_favh5"]
 [ext_resource type="PackedScene" uid="uid://d0okxry2sj1hu" path="res://Scenes/2D/Menu's/HostMenuSetup.tscn" id="4_neomk"]
+[ext_resource type="PackedScene" uid="uid://dsdvkxgmyq5mh" path="res://Scenes/2D/Menu's/PlayerOptionsSelectMenu.tscn" id="6_2rh2n"]
 
 [node name="MainMenu" type="Control" unique_id=2020584402]
 layout_mode = 3
@@ -81,6 +82,7 @@ layout_mode = 1
 menuController = NodePath("..")
 
 [node name="SettingsMenu" parent="MenuItems/MenuHandler" unique_id=1359968138 node_paths=PackedStringArray("menuController") instance=ExtResource("4_favh5")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 menuController = NodePath("..")
@@ -90,6 +92,12 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 menuController = NodePath("..")
+
+[node name="OptionSelectMenu" parent="MenuItems/MenuHandler" unique_id=348251927 node_paths=PackedStringArray("mainMenu") instance=ExtResource("6_2rh2n")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+mainMenu = NodePath("..")
 
 [node name="Back" type="Button" parent="MenuItems/MenuHandler" unique_id=1347148991]
 visible = false

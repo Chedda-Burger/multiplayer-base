@@ -36,6 +36,16 @@ text = "Map: "
 
 [node name="Map" type="OptionButton" parent="VBoxContainer/MapSelect" unique_id=866651488]
 layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "Dev Level"
+popup/item_0/id = 0
+popup/item_1/text = "Main Level"
+popup/item_1/id = 1
+popup/item_2/text = "Dev Level"
+popup/item_2/id = 0
+popup/item_3/text = "Main Level"
+popup/item_3/id = 1
 
 [node name="EnvoimentSelect" type="HBoxContainer" parent="VBoxContainer" unique_id=1943076788]
 layout_mode = 2
@@ -46,6 +56,28 @@ text = "Envoiment:"
 
 [node name="Envoiment" type="OptionButton" parent="VBoxContainer/EnvoimentSelect" unique_id=326401894]
 layout_mode = 2
+selected = 4
+item_count = 10
+popup/item_0/text = "Morning"
+popup/item_0/id = 10
+popup/item_1/text = "Daytime"
+popup/item_1/id = 11
+popup/item_2/text = "Nightime"
+popup/item_2/id = 12
+popup/item_3/text = "Space"
+popup/item_3/id = 13
+popup/item_4/text = "Alien"
+popup/item_4/id = 14
+popup/item_5/text = "Morning"
+popup/item_5/id = 0
+popup/item_6/text = "Daytime"
+popup/item_6/id = 1
+popup/item_7/text = "Nightime"
+popup/item_7/id = 2
+popup/item_8/text = "Space"
+popup/item_8/id = 3
+popup/item_9/text = "Alien"
+popup/item_9/id = 4
 
 [node name="SpawnPlayer" type="HBoxContainer" parent="VBoxContainer" unique_id=868133919]
 layout_mode = 2
@@ -72,5 +104,4 @@ text = "39286"
 [node name="HostButton" type="Button" parent="VBoxContainer" unique_id=1426162596]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_stretch_ratio = 2.05
 text = "Host"

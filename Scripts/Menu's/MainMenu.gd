@@ -2,20 +2,13 @@ class_name MainMenu extends Control
 
 const SYSTEM_MESSAGE_PREFAB = preload("res://SystemMessage.tscn")
 
-enum MENU_LEVEL {
-	MAIN,
-	SETTINGS,
-	HOST,
-	PLAY
-}
-
-var menuLevel: MENU_LEVEL
 var menuItems
 
 @onready var mainMenu: Control = %MainMenu
 @onready var clientMenu: Control = %ClientMenu
 @onready var hostMenu: Control = %HostMenu
 @onready var settingsMenu: Control = $SettingsMenu
+@onready var playerOptionSelectMenu: PlayerOptionSelect = %OptionSelectMenu
 
 
 @onready var displayElementsCanvasLayer: CanvasLayer = $"../../DisplayElements"
@@ -38,6 +31,7 @@ func _ready() -> void:
 		clientMenu,
 		hostMenu,
 		settingsMenu,
+		playerOptionSelectMenu
 	]
 	
 	_auto_mode_set()
@@ -45,6 +39,7 @@ func _ready() -> void:
 	
 	multiplayer.server_disconnected.connect(_server_disconnected)
 	multiplayer.connection_failed.connect(_connection_failed)
+	MultiplayerManager.serverShutdown.connect(_server_shutdown)
 	
 	playButton.pressed.connect(_on_play_pressed)
 	hostButton.pressed.connect(_on_host_pressed)
@@ -72,6 +67,7 @@ func _auto_mode_set() -> void:
 			Enum.SERVER_DATA.LEVEL : Enum.MAPS.DEV,
 			Enum.SERVER_DATA.PORT : MultiplayerManager.SERVER_PORT,
 			Enum.SERVER_DATA.SPAWN_PLAYER : false,
+			Enum.SERVER_DATA.ENVIROMENT : Enum.WORLD_ENVIO.DAY
 		}
 		
 		MultiplayerManager.start_server.call_deferred(data)
@@ -82,7 +78,8 @@ func _change_menu_level(newLevel : Control) -> void:
 		menu.hide()
 	
 	newLevel.show()
-	backButton.visible = true if newLevel != mainMenu else false
+	
+	backButton.visible = true if newLevel != mainMenu and newLevel != playerOptionSelectMenu else false
 
 
 func set_canvas_items_visibility(newState : bool) -> void:
@@ -90,16 +87,29 @@ func set_canvas_items_visibility(newState : bool) -> void:
 	menuItemsCanvasLayer.visible = newState
 
 
+func prompt_for_player_data() -> void:
+	_change_menu_level(playerOptionSelectMenu)
+
 #region Signal Functions
 
 func _server_disconnected() -> void:
-	var reason: String = "N/A"
+	var reason: String = "Server Connection Issues: Error "
 	var desc: String = ":0"
-	
-	print("disconnected")
 	
 	_spawn_system_message(reason, desc)
 	set_canvas_items_visibility(true)
+	self.show()
+	_change_menu_level(mainMenu)
+	
+
+func _server_shutdown() -> void:
+	print("signal recieved")
+	var reason: String = "Server Shutdown"
+	var desc: String = "Please try again if this still persists update game to latest version or remove the modifications you did "
+	
+	#_spawn_system_message(reason, desc)
+	set_canvas_items_visibility(true)
+	self.show()
 
 func _connection_failed() -> void:
 	var reason: String = "Unable to reach Server"
@@ -127,8 +137,8 @@ func _on_host_pressed() -> void:
 	_change_menu_level(hostMenu)
 
 func _on_quick_join_pressed() -> void:
-	MultiplayerManager.join_server("127.0.0.1")
-	set_canvas_items_visibility(false)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	MultiplayerManager.join_server.call_deferred("127.0.0.1")
+	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	prompt_for_player_data()
 
 #endregion

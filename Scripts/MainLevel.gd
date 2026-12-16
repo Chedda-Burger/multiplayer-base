@@ -8,8 +8,9 @@ var bulletDecalsSpawned: Array
 
 
 func _ready() -> void:
-	MultiplayerManager.serverSettingsConfirmed.connect(_spawn_new_level)
+	MultiplayerManager.serverChangeLevel.connect(_spawn_new_level)
 	multiplayer.server_disconnected.connect(_destroy_current_level)
+	
 	Global.gameController = self
 	
 

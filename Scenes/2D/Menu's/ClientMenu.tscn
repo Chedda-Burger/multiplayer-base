@@ -32,7 +32,7 @@ theme_override_constants/separation = 36
 
 [node name="IpInput" type="LineEdit" parent="MainVboxContainer/VBoxContainer" unique_id=286173403]
 layout_mode = 2
-text = "10.177."
+text = "127.0.0.1"
 placeholder_text = "IP Here:"
 max_length = 15
 context_menu_enabled = false
@@ -63,6 +63,6 @@ text = "Port:"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-text = "Join Server"
+text = "Continue"
 
 [connection signal="pressed" from="MainVboxContainer/Join" to="." method="_on_join_pressed"]

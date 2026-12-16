@@ -1,4 +1,4 @@
-extends Panel
+class_name CommandUI extends Panel
 
 @onready var consoleOutput: RichTextLabel = $ConsoleOutput
 @onready var consoleInput: LineEdit = $ConsoleInput
@@ -29,16 +29,12 @@ func log_text(text: String, colour : Color) -> void:
 	consoleOutput.append_text(text + "\n")
 
 func _on_console_input_text_submitted(userCommand: String) -> void:
-	consoleInput.clear()
-	consoleInput.grab_focus()
-	
-	if userCommand.strip_edges() == "":
-		return
-	
-	previousInputs.push_front(userCommand)
-	index = -1
+	if userCommand.strip_edges() == "": return
+	if consoleInput.secret: return
 	
 	log_text("> " + userCommand, Color.YELLOW)
+	consoleInput.clear()
+	consoleInput.grab_focus()
 	
 	var parts : PackedStringArray = userCommand.split(" ")
 	var command : String = parts[0].to_lower()

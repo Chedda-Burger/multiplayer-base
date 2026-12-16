@@ -24,7 +24,8 @@ func change_health(newHealth : float) -> void:
 	var requestFrom: int = multiplayer.get_remote_sender_id()
 	
 	if Tools.client_have_permissions(requestFrom):
-		print("yes")
+		MultiplayerManager.set_player_server_data(requestFrom, newHealth, Enum.PLAYER_DATA.HEALTH)
+		MultiplayerManager.update_health.rpc_id(requestFrom, newHealth)
 	else:
 		print("no")
 	

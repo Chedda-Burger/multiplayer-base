@@ -20,3 +20,6 @@ metadata/_custom_type_script = "uid://byhc10uvgpset"
 unique_name_in_owner = true
 
 [node name="MainMenu" parent="." unique_id=950782923 instance=ExtResource("2_g2nft")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1989289491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 27)

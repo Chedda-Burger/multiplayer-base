@@ -147,6 +147,8 @@ crouch={
 
 [layer_names]
 
+3d_render/layer_1="MainGame"
+3d_render/layer_2="PlayerCosmetic"
 3d_physics/layer_1="Envoiment"
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Interactables"

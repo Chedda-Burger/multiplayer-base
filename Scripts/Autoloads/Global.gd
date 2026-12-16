@@ -43,7 +43,6 @@ func _ready() -> void:
 	
 	changeEnvio.emit(null)
 	
-	
 
 
 func get_level(levelId : Enum.MAPS) -> PackedScene:
@@ -56,13 +55,3 @@ func throw_error(errCode : Enum.ERROR_CODES, text : String = "") -> void:
 	var errorKey: String = str(Enum.ERROR_CODES.find_key(errCode))
 	var formattedString: String = str(errorKey, " : ", errCode, "\n", text )
 	assert(false, formattedString)
-
-
-#func get_user_current_weapon() -> Weapon:
-
-func create_command_starter() -> String:
-	var result: String = ""
-	var possibleChars: Array[String] = ["-", "/", "*", "_", "+", "#", "!", "%", "c", "Siff_Cat_Meow_Meows"]
-	for i in range(2):
-		result += possibleChars.pick_random()
-	return result

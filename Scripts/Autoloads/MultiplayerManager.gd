@@ -1,26 +1,29 @@
 @warning_ignore_start("unused_signal")
-
-
 extends Node
 
 
-signal serverSettingsConfirmed(level : Enum.MAPS)
+signal serverChangeLevel(level : Enum.MAPS)
 signal chatRecieved(chat : String)
 signal updateSharedPlayerData(data : Dictionary)
+signal spawnNewPlayer(peerId : int)
+signal serverShutdown()
 
 const SERVER_PORT: int = 39286
 const SERVER_PASSWORD: String = "ecced63b15093fb8aca0a6c0b3a6f70b69768f4290eec7d43ed195fbb7fe5067"
 
 var serverDamageMulti: float = 1.0
-var commandStarter: String 
 var serverStoredPlayerData: Dictionary[int, Dictionary]
 var serverData: Dictionary[Enum.SERVER_DATA, Variant]
+
+var usedUsernames: Array[String] = [
+	"System",
+	"Theo"
+]
 
 func _ready() -> void:
 	multiplayer.peer_connected.connect(_server_handle_player_join)
 	multiplayer.peer_disconnected.connect(_server_handle_player_leave)
-	pass
-	
+
 
 func get_player_from_id(playerId : int) -> Player:
 	for player in get_tree().get_nodes_in_group("Players"):
@@ -28,40 +31,72 @@ func get_player_from_id(playerId : int) -> Player:
 			return player
 	return null
 
+
 func get_player_weapon(playerId : int) -> Enum.WEAPON_ID:
 	var result: Enum.WEAPON_ID = serverStoredPlayerData[playerId][Enum.PLAYER_DATA.ACTIVE_WEAPON]
 	return result
+
 
 func get_player_health(playerId : int) -> float:
 	var result: float = serverStoredPlayerData[playerId][Enum.PLAYER_DATA.HEALTH]
 	return result
 
-func spawn_player() -> bool:
-	var result: bool = serverData[Enum.SERVER_DATA.SPAWN_PLAYER]
+
+func generate_random_username() -> String:
+	var result: String
+	var nameStarter: Array[String] = [
+		"The Great ",
+		"Schitzo ",
+		"Schitzophrenic ",
+		"SCP-",
+		"Sweet and Sour ",
+		"Meowing ",
+	]
+	
+	var nameEnds: Array[String] = [
+		"Tweaker",
+		"Schitzo",
+		"Schitzophrenic",
+		"Barber",
+		"Calculator",
+		"Calendar",
+		"Mister Maker",
+	]
+	
+	result = nameStarter.pick_random() + nameEnds.pick_random()
+	
 	return result
+
+
+func _profanity_check_text(text : String) -> String:
+	var result: String = text
+	
+	if text.containsn("nigga") or text.containsn("nigger"):
+		result = ""
+	
+	return result
+
+
+func check_username(username : String) -> String:
+	username = _profanity_check_text(username)
+	
+	if username.is_empty():
+		username = generate_random_username()
+	
+	while username in usedUsernames:
+		username = generate_random_username()
+	
+	usedUsernames.append(username)
+	
+	return username
+
 
 func start_server(data : Dictionary) -> void:
 	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	var err: Error = peer.create_server(SERVER_PORT)
-	
 	var level: Enum.MAPS = data[Enum.SERVER_DATA.LEVEL]
 	var spawnPlayer: bool = data[Enum.SERVER_DATA.SPAWN_PLAYER]
-	var port: int = data[Enum.SERVER_DATA.PORT]
 	var enviroment: Enum.WORLD_ENVIO = data[Enum.SERVER_DATA.ENVIROMENT]
-	
-	print("Level is ", level)
-	
-	
-	serverData = {
-		Enum.SERVER_DATA.LEVEL : level,
-		Enum.SERVER_DATA.SPAWN_PLAYER : spawnPlayer,
-		Enum.SERVER_DATA.PORT : port,
-		Enum.SERVER_DATA.ENVIROMENT : enviroment
-	}
-	
-	serverData[Enum.SERVER_DATA.USED_USERNAMES] = ["N/A"]
-	
-	print(serverData)
 	
 	if err != OK:
 		var errCode: Enum.ERROR_CODES = Enum.ERROR_CODES.ERR_FAILED_TO_START_SERVER
@@ -69,17 +104,15 @@ func start_server(data : Dictionary) -> void:
 		return
 	
 	multiplayer.multiplayer_peer = peer
-	commandStarter = Global.create_command_starter()
-	serverSettingsConfirmed.emit(level)
-	Global.changeEnvio.emit(enviroment)
+	serverData = data
 	
-	print(spawnPlayer)
+	serverChangeLevel.emit(level)
+	Global.changeEnvio.emit(enviroment)
 	
 	if spawnPlayer:
 		create_player_data(1)
 	
 	print("Server started on port ", SERVER_PORT)
-	print("Command starter: ", commandStarter)
 	push_warning("I am Server!!")
 
 
@@ -92,7 +125,7 @@ func join_server(ip : String, port : int = SERVER_PORT) -> void:
 		return
 	
 	multiplayer.multiplayer_peer = peer
-	
+
 
 func create_player_data(peerId : int) -> void:
 	serverStoredPlayerData[peerId] = {
@@ -112,6 +145,18 @@ func create_player_data(peerId : int) -> void:
 	}
 	
 	print("created data for player with id: ", peerId, " data = ", serverStoredPlayerData)
+
+
+func _kick_player(peerId : int) -> void:
+	#await get_tree().create_timer(10).timeout
+	
+	if peerId == 1 and multiplayer.is_server():
+		multiplayer.multiplayer_peer.close()
+		serverShutdown.emit()
+		return
+	
+	
+	multiplayer.multiplayer_peer.disconnect_peer(peerId)
 	
 
 
@@ -127,6 +172,7 @@ func _server_handle_player_join(peerId : int) -> void:
 	create_player_data(peerId)
 	_sync_game_data.rpc_id(peerId, data)
 
+
 func _server_handle_player_leave(peerId : int) -> void:
 	if !multiplayer.is_server():
 		multiplayer.peer_disconnected.disconnect(_server_handle_player_leave)
@@ -134,8 +180,10 @@ func _server_handle_player_leave(peerId : int) -> void:
 	
 	serverStoredPlayerData.erase(peerId)
 
+
 func set_player_server_data(playerId : int, newValue : Variant, key : Enum.PLAYER_DATA) -> void:
 	serverStoredPlayerData[playerId][key] = newValue
+
 
 func _handle_player_hit(shootingPlayerId : int, hitPlayerId : int) -> void:
 	var weapon: Enum.WEAPON_ID = get_player_weapon(shootingPlayerId)
@@ -146,6 +194,7 @@ func _handle_player_hit(shootingPlayerId : int, hitPlayerId : int) -> void:
 	set_player_server_data(hitPlayerId, hitPlayerNewHealth, Enum.PLAYER_DATA.HEALTH)
 	update_health.rpc_id(hitPlayerId, hitPlayerNewHealth)
 
+
 @rpc("any_peer", "call_local", "unreliable")
 func player_request_weapon_change(newWeapon : Enum.WEAPON_ID) -> void:
 	if !Enum.WEAPON_ID.find_key(newWeapon): print("code fails here line 102"); return
@@ -154,8 +203,7 @@ func player_request_weapon_change(newWeapon : Enum.WEAPON_ID) -> void:
 	
 	var playerId: int = multiplayer.get_remote_sender_id()
 	print(" giving new weapon to player: ", playerId)
-	
-	
+
 
 @rpc("any_peer", "call_local", "reliable")
 func server_handle_hit() -> void:
@@ -177,7 +225,37 @@ func server_handle_hit() -> void:
 		
 		Global.gameController.request_bullet_decal_spawn.rpc(hitPosition, hitNormal, hitObjectPath)
 
-@rpc("any_peer", "call_remote", "reliable")
+
+@rpc("any_peer", "call_local", "reliable")
+func register_player(data : Dictionary[Enum.PLAYER_DATA, Variant]) -> void:
+	var senderId: int = multiplayer.get_remote_sender_id()
+	var username: String = data[Enum.PLAYER_DATA.USERNAME]
+	var playerClass: Enum.PLAYER_CLASS = data[Enum.PLAYER_DATA.CLASS]
+	var secondary: Enum.WEAPON_ID = data[Enum.PLAYER_DATA.SECONDARY_WEAPON]
+	var primary: Enum.WEAPON_ID = data[Enum.PLAYER_DATA.PRIMARY_WEAPON]
+	var gadget : Enum.GADGET_ID = data[Enum.PLAYER_DATA.GADGET]
+	
+	if !Enum.WEAPON_ID.values().has(primary):
+		print(Enum.WEAPON_ID.values().has(primary))
+		print(!Enum.WEAPON_ID.values().has(primary))
+		
+		print("Invalid weapon selection")
+		_kick_player(senderId)
+		return
+	
+	
+	username = check_username(username)
+	
+	
+	
+	
+	print(serverStoredPlayerData)
+	
+	spawnNewPlayer.emit(senderId)
+
+
+
+@rpc("any_peer", "call_local", "reliable")
 func player_reload() -> void:
 	var playerId: int = multiplayer.get_remote_sender_id()
 	var weaponId: Enum.WEAPON_ID = get_player_weapon(playerId)
@@ -187,7 +265,7 @@ func player_reload() -> void:
 	await get_tree().create_timer(reloadTime - 0.5).timeout
 
 
-@rpc("authority", "call_remote", "reliable")
+@rpc("authority", "call_local", "reliable")
 func _sync_game_data(data : Dictionary[Enum.SERVER_DATA, Variant]) -> void:
 	var worldEnvio: int = data[Enum.SERVER_DATA.ENVIROMENT]
 	
@@ -196,6 +274,10 @@ func _sync_game_data(data : Dictionary[Enum.SERVER_DATA, Variant]) -> void:
 
 ##Please do not remove this
 ##Otherwise the server will crash 🥺🥺🥺
-@rpc("authority", "call_remote", "reliable")
+@rpc("authority", "call_local", "reliable")
 func update_health(newHealth : float) -> void:
 	Global.clientPlayer.playerHealthManager.update_health(newHealth)
+
+@rpc("authority", "call_local", "reliable")
+func update_list(peerId : int) -> void:
+	spawnNewPlayer.emit(peerId)

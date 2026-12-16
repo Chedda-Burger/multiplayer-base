@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://btmhix30dyiha"]
+
+[ext_resource type="PackedScene" uid="uid://x125ispp34i8" path="res://Assets/3D/disguise-glasses.glb" id="1_wivbc"]
+[ext_resource type="Script" uid="uid://bping5t8xom1m" path="res://Scripts/Actors/Player/Cosmetics/Cosmetic.gd" id="2_hy05u"]
+
+[node name="disguise-glasses" unique_id=1265072362 instance=ExtResource("1_wivbc")]
+script = ExtResource("2_hy05u")

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cpkoj21d21a2h" path="res://Scenes/3D/Actors/Player/playerSpawner.tscn" id="1_3v7n7"]
 [ext_resource type="PackedScene" uid="uid://bgrsf4ars0t2k" path="res://Scenes/3D/Levels/Re-usables/Envioment.tscn" id="2_bjrvo"]
 [ext_resource type="Texture2D" uid="uid://dusfhmnuh0xvu" path="res://Assets/2D/kenney_prototype-textures/PNG/Orange/texture_08.png" id="3_f4qwu"]
+[ext_resource type="Environment" uid="uid://lmn1xhxlak3g" path="res://Resources/World Envioments/Morning.Envio.tres" id="3_gsi2p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gsi2p"]
 albedo_texture = ExtResource("3_f4qwu")
@@ -27,6 +28,7 @@ data = PackedVector3Array(-50, -0.005, -50, -50, 0.005, -50, -50, -0.005, 50, -5
 [node name="PlayerSpawner" parent="." unique_id=473352764 instance=ExtResource("1_3v7n7")]
 
 [node name="WorlEnvio" parent="." unique_id=223647769 instance=ExtResource("2_bjrvo")]
+environment = ExtResource("3_gsi2p")
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="." unique_id=1617218309]
 material_override = SubResource("StandardMaterial3D_gsi2p")

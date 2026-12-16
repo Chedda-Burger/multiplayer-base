@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://clr3uhptb0bq4" path="res://Scripts/Actors/Player/Handler's/PlayerWeaponManager.gd" id="4_urwc2"]
 [ext_resource type="Script" uid="uid://dfx1o75paot3l" path="res://Scripts/Actors/Player/Handler's/PlayerHealthManager.gd" id="5_xkto7"]
 [ext_resource type="Script" uid="uid://rlimijkib6ok" path="res://Scripts/Actors/Player/Handler's/InventoryHandler.gd" id="6_4b5rw"]
+[ext_resource type="PackedScene" uid="uid://btmhix30dyiha" path="res://Scenes/3D/Decals/Player Cosmentic/disguise_glasses.tscn" id="9_sp5yj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g7fu1"]
 
@@ -43,9 +44,8 @@ metadata/_custom_type_script = "uid://citafdrb7wy4s"
 script = ExtResource("3_lk4yj")
 metadata/_custom_type_script = "uid://bd4yrrb6w6vb4"
 
-[node name="WeaponManager" type="Node" parent="." unique_id=114640707 node_paths=PackedStringArray("mainCamera", "localPlayer")]
+[node name="WeaponManager" type="Node" parent="." unique_id=114640707 node_paths=PackedStringArray("localPlayer")]
 script = ExtResource("4_urwc2")
-mainCamera = NodePath("../VisionManager/Head/Camera3D")
 localPlayer = NodePath("..")
 metadata/_custom_type_script = "uid://clr3uhptb0bq4"
 
@@ -63,7 +63,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_g7fu1")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=444635634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0037878156, -0.048354864, 8.863211e-05)
 mesh = SubResource("CapsuleMesh_g7fu1")
 
 [node name="VisionManager" type="Node3D" parent="." unique_id=642591304 node_paths=PackedStringArray("localPlayer", "cameraList", "playerHead")]
@@ -76,7 +75,11 @@ metadata/_custom_type_script = "uid://cqrprdyognihs"
 
 [node name="Head" type="Node3D" parent="VisionManager" unique_id=1711151638]
 
-[node name="Camera3D" type="Camera3D" parent="VisionManager/Head" unique_id=761804353]
+[node name="disguise-glasses" parent="VisionManager/Head" unique_id=1265072362 instance=ExtResource("9_sp5yj")]
+transform = Transform3D(-1.25, 0, -1.8874475e-07, 0, 1.25, 0, 1.8874475e-07, 0, -1.25, 0, -0.15477383, 0)
+
+[node name="Camera3D" type="Camera3D" parent="VisionManager/Head" unique_id=896521826]
+cull_mask = 1048573
 
 [node name="PlayerUI" type="CanvasLayer" parent="." unique_id=181661168]
 

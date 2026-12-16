@@ -4,7 +4,7 @@ const NETWORK_COMMAND_HANDLER = preload("uid://4ufqloh7gpql")
 
 var clientCommands: Dictionary[String, Callable] = {}
 var cmdAliases: PackedStringArray = []
-var UIHandler: Panel
+var UIHandler: CommandUI
 var networkCommandHandler: NetworkCommandHandler
 
 
@@ -23,9 +23,7 @@ func _ready() -> void:
 	register_command(["-m", "toggle-mouse"], _command_toggle_mouse)
 	register_command(["-env", "change-env"], _command_change_environment)
 	register_command(["verify-self"], _command_verify_user)
-	
-	
-	register_command(["set-health"], _command_set_player_health)
+	register_command(["-h", "set-health"], _command_set_player_health)
 
 
 
@@ -129,7 +127,9 @@ func _command_give_player_weapon(args : PackedStringArray) -> void:
 
 
 func _command_set_player_health(args : PackedStringArray) -> void:
-	networkCommandHandler.change_health.rpc_id(1, 0)
+	var newHealth = args[0] as float
+	print(typeof(newHealth), " : ", newHealth)
+	networkCommandHandler.change_health.rpc_id(1, newHealth)
 
 
 func _command_change_environment(args : PackedStringArray) -> void:
@@ -174,6 +174,8 @@ func _command_change_environment(args : PackedStringArray) -> void:
 func _command_verify_user() -> void:
 	var pw: String = await UIHandler.prompt_for_password()
 	
+	
+	##This if statment is for local client feedback. The server will still compared values as it is the source of truth
 	if pw.sha256_text() == MultiplayerManager.SERVER_PASSWORD:
 		networkCommandHandler.verify_user.rpc_id(1, pw)
 		log_text("Password has been accepted.", Color.WEB_GREEN)

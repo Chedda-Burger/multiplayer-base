@@ -1,6 +1,12 @@
+@tool
 extends Control
 
 @export var menuController: MainMenu
+@export var updateOptions: bool = false:
+	set(value):
+		update_selectors()
+
+
 @onready var hostButton: Button = $VBoxContainer/HostButton
 
 @onready var portInput: LineEdit = $VBoxContainer/Port/PortInput
@@ -26,6 +32,33 @@ var envoimentNames: Dictionary[Enum.WORLD_ENVIO, String] = {
 func _ready() -> void:
 	hostButton.pressed.connect(_on_host_pressed)
 	
+	update_selectors()
+
+func _on_host_pressed() -> void:
+	var map = mapSelector.selected as Enum.MAPS
+	var port: int = int(portInput.text)
+	var spawnPlayer: bool = checkButton.button_pressed
+	var enviromentOptionKey: int = envioSelector.selected
+	var enviroment: Enum.WORLD_ENVIO = envioSelector.get_item_id(enviromentOptionKey) as Enum.WORLD_ENVIO
+	var data: Dictionary[Enum.SERVER_DATA, Variant] = {
+		Enum.SERVER_DATA.LEVEL : map,
+		Enum.SERVER_DATA.PORT : port,
+		Enum.SERVER_DATA.SPAWN_PLAYER : spawnPlayer, 
+		Enum.SERVER_DATA.ENVIROMENT : enviroment,
+	}
+	
+	if spawnPlayer:
+		menuController.prompt_for_player_data()
+	else:
+		menuController.hide()
+	
+	MultiplayerManager.start_server.call_deferred(data)
+
+
+func update_selectors() -> void:
+	mapSelector.clear()
+	envioSelector.clear()
+	
 	for map in Enum.MAPS:
 		var key: int = Enum.MAPS.get(map)
 		var mapName: String = mapNames[key]
@@ -35,20 +68,3 @@ func _ready() -> void:
 		var key: int = Enum.WORLD_ENVIO.get(envio)
 		var envioName: String = envoimentNames[key]
 		envioSelector.add_item(envioName, key)
-
-func _on_host_pressed() -> void:
-	var map: Enum.MAPS = mapSelector.selected
-	var port: int = int(portInput.text)
-	var spawnPlayer: bool = checkButton.button_pressed
-	var enviroment: Enum.WORLD_ENVIO = envioSelector.selected
-	
-	var data: Dictionary[Enum.SERVER_DATA, Variant] = {
-		Enum.SERVER_DATA.LEVEL : map,
-		Enum.SERVER_DATA.PORT : port,
-		Enum.SERVER_DATA.SPAWN_PLAYER : spawnPlayer,
-		Enum.SERVER_DATA.ENVIROMENT : enviroment
-	}
-	
-	
-	menuController.hide()
-	MultiplayerManager.start_server.call_deferred(data)

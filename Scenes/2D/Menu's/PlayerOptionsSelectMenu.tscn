@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dsdvkxgmyq5mh"]
+
+[ext_resource type="Script" uid="uid://b61u1uymiufwd" path="res://Scripts/Menu's/PlayerOptionsSelect.gd" id="1_j1q84"]
+[ext_resource type="Theme" uid="uid://clmane4tnahtp" path="res://Resources/Menu's/MainMenu.tres" id="1_x7l1i"]
+[ext_resource type="Shader" uid="uid://ced56rdbvyjeb" path="res://Shaders/Blur.gdshader" id="3_qvmem"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qkkey"]
+shader = ExtResource("3_qvmem")
+shader_parameter/blur_amount = 0.750000035625
+
+[node name="OptionSelectMenu" type="Control" unique_id=348251927]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_x7l1i")
+script = ExtResource("1_j1q84")
+
+[node name="Blur" type="ColorRect" parent="." unique_id=1479159182]
+material = SubResource("ShaderMaterial_qkkey")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1707343098]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.5
+offset_top = -87.0
+offset_right = 160.5
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Username" type="HBoxContainer" parent="VBoxContainer" unique_id=1965107758]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Username" unique_id=2050798049]
+layout_mode = 2
+text = "Username: "
+
+[node name="OptionButton" type="LineEdit" parent="VBoxContainer/Username" unique_id=1508311788]
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 16
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+
+[node name="Primary" type="HBoxContainer" parent="VBoxContainer" unique_id=1876127325]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Primary" unique_id=905703653]
+layout_mode = 2
+text = "Primary: "
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/Primary" unique_id=1585800550]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 6
+popup/item_0/text = "AK_47"
+popup/item_0/id = 0
+popup/item_1/text = "P90"
+popup/item_1/id = 1
+popup/item_2/text = "MP5"
+popup/item_2/id = 2
+popup/item_3/text = "MK_12"
+popup/item_3/id = 4
+popup/item_4/text = "AR_15"
+popup/item_4/id = 3
+popup/item_5/text = "Bug"
+popup/item_5/id = 452
+
+[node name="Secondary" type="HBoxContainer" parent="VBoxContainer" unique_id=1109478191]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Secondary" unique_id=1493635575]
+layout_mode = 2
+text = "Secondary: "
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/Secondary" unique_id=298965530]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 3
+popup/item_0/text = "DEAGLE"
+popup/item_0/id = 1001
+popup/item_1/text = "SMG12"
+popup/item_1/id = 1000
+popup/item_2/text = "M191"
+popup/item_2/id = 1002
+
+[node name="Gadget" type="HBoxContainer" parent="VBoxContainer" unique_id=1382508331]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Gadget" unique_id=637241849]
+layout_mode = 2
+text = "Gadget: "
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/Gadget" unique_id=1598767958]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 3
+popup/item_0/text = "GRENADE"
+popup/item_0/id = 0
+popup/item_1/text = "FLASHBANG"
+popup/item_1/id = 1
+popup/item_2/text = "HEAL"
+popup/item_2/id = 2
+
+[node name="Ability" type="HBoxContainer" parent="VBoxContainer" unique_id=1939086502]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Ability" unique_id=1333994603]
+layout_mode = 2
+text = "Class: "
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/Ability" unique_id=1264287109]
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 3
+popup/item_0/text = "LIGHT"
+popup/item_0/id = 0
+popup/item_1/text = "MEDIUM"
+popup/item_1/id = 1
+popup/item_2/text = "HEAVY"
+popup/item_2/id = 2
+
+[node name="Join" type="Button" parent="VBoxContainer" unique_id=32892921]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Join"

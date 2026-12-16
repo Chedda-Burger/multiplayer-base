@@ -5,6 +5,7 @@ extends Control
 @onready var ipInput: LineEdit = $MainVboxContainer/VBoxContainer/IpInput
 @onready var portInput: LineEdit = $MainVboxContainer/VBoxContainer/PortInput
 
+
 func _on_join_pressed() -> void:
 	var port: int = int(portInput.text)
 	var ip: String = ipInput.text
@@ -19,5 +20,8 @@ func _on_join_pressed() -> void:
 		return
 	
 	MultiplayerManager.join_server.call_deferred(ip, port)
-	menuController.hide()
+	
+	await multiplayer.connected_to_server
+	
+	menuController.prompt_for_player_data()
 	

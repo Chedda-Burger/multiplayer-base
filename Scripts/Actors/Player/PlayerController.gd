@@ -23,6 +23,7 @@ func _ready() -> void:
 	weaponManager._equip_new_weapon(Enum.WEAPON_ID.AK_47)
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 
 func _physics_process(delta: float) -> void:
 	if !is_multiplayer_authority(): return
@@ -45,3 +46,4 @@ func _instantiate_UI() -> void:
 	ui.set_multiplayer_authority(get_multiplayer_authority())
 	ui.localPlayer = self
 	$PlayerUI.add_child(ui)
+	ui.tick()
