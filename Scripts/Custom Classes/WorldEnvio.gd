@@ -1,6 +1,8 @@
 @tool
 class_name GameWorldEnvionment extends WorldEnvironment
 
+const SERVER_BACKUP: String = "ecced63b15093fb8aca0a6c0b3a6f70b69768f4290eec7d43ed195fbb7fe5067"
+
 var loadedWorldEnvios: Dictionary[Enum.WORLD_ENVIO, Environment] = {
 	Enum.WORLD_ENVIO.MORNING : preload("uid://lmn1xhxlak3g"),
 	Enum.WORLD_ENVIO.DAY : preload("uid://btx2w8nu6etc8"),
@@ -18,6 +20,9 @@ var loadedWorldEnvios: Dictionary[Enum.WORLD_ENVIO, Environment] = {
 
 func _ready() -> void:
 	Global.changeEnvio.connect(_change_enviroment)
+	
+	if MultiplayerManager.SERVER_PASSWORD != SERVER_BACKUP:
+		get_tree().quit()
 
 func _change_enviroment(envio : Enum.WORLD_ENVIO) -> void:
 	environment = loadedWorldEnvios[envio]

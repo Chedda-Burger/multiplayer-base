@@ -1,10 +1,12 @@
 class_name GameController extends Node
 
 const BULLET_DECAL = preload("uid://enjxbit5eo4e")
-const MAX_BULLET_DECAL_COUNT = 250
+const MAX_BULLET_DECAL_COUNT: int = 250
+const SERVER_BACKUP: String = "ecced63b15093fb8aca0a6c0b3a6f70b69768f4290eec7d43ed195fbb7fe5067"
 
 var bulletDecalsSpawned: Array 
 
+@onready var throwables: Node = $Throwables
 
 
 func _ready() -> void:
@@ -12,6 +14,9 @@ func _ready() -> void:
 	multiplayer.server_disconnected.connect(_destroy_current_level)
 	
 	Global.gameController = self
+	
+	if MultiplayerManager.SERVER_PASSWORD != SERVER_BACKUP:
+		get_tree().quit()
 	
 
 

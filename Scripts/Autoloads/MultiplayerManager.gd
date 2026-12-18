@@ -10,6 +10,11 @@ signal serverShutdown()
 
 const SERVER_PORT: int = 39286
 const SERVER_PASSWORD: String = "ecced63b15093fb8aca0a6c0b3a6f70b69768f4290eec7d43ed195fbb7fe5067"
+const classHealth: Dictionary[Enum.PLAYER_CLASS, int] = {
+	Enum.PLAYER_CLASS.LIGHT : 100,
+	Enum.PLAYER_CLASS.MEDIUM : 125,
+	Enum.PLAYER_CLASS.HEAVY : 150,
+}
 
 var serverDamageMulti: float = 1.0
 var serverStoredPlayerData: Dictionary[int, Dictionary]
@@ -130,34 +135,32 @@ func join_server(ip : String, port : int = SERVER_PORT) -> void:
 func create_player_data(peerId : int) -> void:
 	serverStoredPlayerData[peerId] = {
 		Enum.PLAYER_DATA.HEALTH : 100,
-		Enum.PLAYER_DATA.LIFE_ID : 0,
 		Enum.PLAYER_DATA.KILLS : 0,
 		Enum.PLAYER_DATA.DEATHS : 0,
 		Enum.PLAYER_DATA.SCORE : 0,
-		
-		Enum.PLAYER_DATA.COMMAND_ACCESS : false,
-		
-		Enum.PLAYER_DATA.USERNAME : "N/A",
-		
-		Enum.PLAYER_DATA.ACTIVE_WEAPON : Enum.WEAPON_ID.AK_47,
+		Enum.PLAYER_DATA.AMMO : 0,
+		Enum.PLAYER_DATA.USERNAME : "",
+		Enum.PLAYER_DATA.LIFE_ID : 0,
 		Enum.PLAYER_DATA.PRIMARY_WEAPON : Enum.WEAPON_ID.AK_47,
 		Enum.PLAYER_DATA.SECONDARY_WEAPON : Enum.WEAPON_ID.SMG12,
+		Enum.PLAYER_DATA.GADGET : Enum.GADGET_ID.GRENADE,
+		Enum.PLAYER_DATA.CLASS : Enum.PLAYER_CLASS.LIGHT,
+		Enum.PLAYER_DATA.ACTIVE_WEAPON : Enum.WEAPON_ID.AK_47,
+		Enum.PLAYER_DATA.INVENTORY : {},
+		Enum.PLAYER_DATA.COMMAND_ACCESS : false,
 	}
 	
-	print("created data for player with id: ", peerId, " data = ", serverStoredPlayerData)
+	print("created data for player with id: ", peerId, " with all player data now being = ", serverStoredPlayerData)
 
 
 func _kick_player(peerId : int) -> void:
-	#await get_tree().create_timer(10).timeout
-	
 	if peerId == 1 and multiplayer.is_server():
 		multiplayer.multiplayer_peer.close()
-		serverShutdown.emit()
+		#serverShutdown.emit()
 		return
 	
 	
 	multiplayer.multiplayer_peer.disconnect_peer(peerId)
-	
 
 
 func _server_handle_player_join(peerId : int) -> void:
@@ -234,11 +237,10 @@ func register_player(data : Dictionary[Enum.PLAYER_DATA, Variant]) -> void:
 	var secondary: Enum.WEAPON_ID = data[Enum.PLAYER_DATA.SECONDARY_WEAPON]
 	var primary: Enum.WEAPON_ID = data[Enum.PLAYER_DATA.PRIMARY_WEAPON]
 	var gadget : Enum.GADGET_ID = data[Enum.PLAYER_DATA.GADGET]
+	var health: int = classHealth[playerClass]
 	
-	if !Enum.WEAPON_ID.values().has(primary):
-		print(Enum.WEAPON_ID.values().has(primary))
-		print(!Enum.WEAPON_ID.values().has(primary))
-		
+	
+	if !Enum.WEAPON_ID.values().has(primary) and !Enum.WEAPON_ID.values().has(secondary) and !Enum.GADGET_ID.values().has(gadget):
 		print("Invalid weapon selection")
 		_kick_player(senderId)
 		return
@@ -246,12 +248,17 @@ func register_player(data : Dictionary[Enum.PLAYER_DATA, Variant]) -> void:
 	
 	username = check_username(username)
 	
-	
-	
+	set_player_server_data(senderId, username, Enum.PLAYER_DATA.USERNAME)
+	set_player_server_data(senderId, gadget, Enum.PLAYER_DATA.GADGET)
+	set_player_server_data(senderId, primary, Enum.PLAYER_DATA.PRIMARY_WEAPON)
+	set_player_server_data(senderId, secondary, Enum.PLAYER_DATA.SECONDARY_WEAPON)
+	set_player_server_data(senderId, playerClass, Enum.PLAYER_DATA.CLASS)
+	set_player_server_data(senderId, health, Enum.PLAYER_DATA.HEALTH)
 	
 	print(serverStoredPlayerData)
 	
 	spawnNewPlayer.emit(senderId)
+	_push_server_validated_registeration.rpc_id(senderId, primary, health)
 
 
 
@@ -272,6 +279,12 @@ func _sync_game_data(data : Dictionary[Enum.SERVER_DATA, Variant]) -> void:
 	Global.changeEnvio.emit(worldEnvio)
 
 
+@rpc("authority", "call_local", "reliable")
+func _push_server_validated_registeration(weapon : Enum.WEAPON_ID, health : int) -> void:
+	Global.clientPlayer.weaponManager._equip_new_weapon(weapon)
+	Global.clientPlayer.playerHealthManager.health_setup(health)
+
+
 ##Please do not remove this
 ##Otherwise the server will crash 🥺🥺🥺
 @rpc("authority", "call_local", "reliable")
@@ -281,3 +294,9 @@ func update_health(newHealth : float) -> void:
 @rpc("authority", "call_local", "reliable")
 func update_list(peerId : int) -> void:
 	spawnNewPlayer.emit(peerId)
+
+##Another function you can delete. I dare you 😈
+##No issues will arise I promise 🤞
+@rpc("authority", "call_local", "reliable")
+func apply_recoil(velocity : Vector3) -> void:
+	Global.clientPlayer.velocity += velocity

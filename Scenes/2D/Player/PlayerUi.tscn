@@ -9,7 +9,7 @@
 shader = ExtResource("3_to7aa")
 shader_parameter/stepify = true
 shader_parameter/value = 1.0
-shader_parameter/count = 4
+shader_parameter/count = 6
 shader_parameter/margin = Vector2(0.05, 0)
 shader_parameter/shear_angle = 0.0
 shader_parameter/use_value_gradient = false
@@ -37,6 +37,11 @@ text = "FPS: "
 
 [node name="Id" type="Label" parent="DebugUI/LeftVBoxContainer" unique_id=960357341]
 layout_mode = 2
+text = "Peer ID: "
+
+[node name="Weapon" type="Label" parent="DebugUI/LeftVBoxContainer" unique_id=1018840501]
+layout_mode = 2
+text = "Weapon: "
 
 [node name="RightVBoxContainer" type="VBoxContainer" parent="DebugUI" unique_id=2046069394]
 anchors_preset = 1
@@ -52,6 +57,7 @@ text = "Position:"
 
 [node name="Ammo" type="Label" parent="DebugUI/RightVBoxContainer" unique_id=1992994329]
 layout_mode = 2
+text = "Ammo: "
 
 [node name="PlayerCommandUI" parent="DebugUI" unique_id=412367365 instance=ExtResource("2_12qdn")]
 visible = false
@@ -75,7 +81,7 @@ grow_vertical = 0
 
 [node name="HealthBar" type="ColorRect" parent="GameUi/Health" unique_id=1010039361]
 material = SubResource("ShaderMaterial_n6exp")
-custom_minimum_size = Vector2(300, 22)
+custom_minimum_size = Vector2(320, 22)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

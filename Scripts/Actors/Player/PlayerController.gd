@@ -9,10 +9,6 @@ class_name Player extends CharacterBase
 @onready var playerHealthManager: PlayerHealthManager = $PlayerHealthManager
 @onready var playerInventoryManager: PlayerInventoryManager = $PlayerInventoryManager
 
-
-
-
-
 func _ready() -> void:
 	if !is_multiplayer_authority(): return
 	Global.clientPlayer = self
@@ -32,11 +28,9 @@ func _physics_process(delta: float) -> void:
 	weaponManager.tick()
 	
 	
-	if Global.commandPanelActive: return
-	
+	if Global.commandPanelActive: move_and_slide(); return
 	
 	movementController.tick(delta)
-	
 	ui.tick()
 	
 

@@ -50,18 +50,19 @@ var reloadTimer: Timer
 var fireTimer: Timer
 
 func _equip_new_weapon(newWeapon : Enum.WEAPON_ID) -> void:
-	if !multiplayer.is_server():
-		server_update_equipped_weapon.rpc_id(1, newWeapon)
+	#if !multiplayer.is_server():
+		#server_update_equipped_weapon.rpc_id(1, newWeapon)
 	
 	isShootPressed = false
 	weaponData = WeaponData.get_weapon_data(newWeapon)
+	localPlayer.ui.update_equipped_weapon(weaponData.weaponName)
 	load_weapon_data()
 	
 	if multiplayer.is_server():
 		print(Enum.WEAPON_ID.find_key(newWeapon))
 	
 
-@rpc("any_peer", "call_remote", "reliable")
+@rpc("authority", "call_remote", "reliable")
 func server_update_equipped_weapon(newWeapon : Enum.WEAPON_ID) -> void:
 	_equip_new_weapon(newWeapon)
 
@@ -198,6 +199,10 @@ func _on_reload_timeout() -> void:
 	loadedCount = clamp(loadedCount, 0, magSize + 1)
 
 func begin_fire_cooldown() -> void:
+	if fireRate == 0: 
+		#_on_fire_timeout() #Safe code, do uncomment pls 👍
+		return
+	
 	canFire = false
 	fireTimer.start(fireRate)
 

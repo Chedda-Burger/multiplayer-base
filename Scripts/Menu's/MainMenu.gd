@@ -93,6 +93,8 @@ func prompt_for_player_data() -> void:
 #region Signal Functions
 
 func _server_disconnected() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
 	var reason: String = "Server Connection Issues: Error "
 	var desc: String = ":0"
 	
@@ -103,15 +105,20 @@ func _server_disconnected() -> void:
 	
 
 func _server_shutdown() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
 	print("signal recieved")
 	var reason: String = "Server Shutdown"
 	var desc: String = "Please try again if this still persists update game to latest version or remove the modifications you did "
 	
-	#_spawn_system_message(reason, desc)
+	_spawn_system_message(reason, desc)
 	set_canvas_items_visibility(true)
 	self.show()
+	#MultiplayerManager.serverShutDown = false
 
 func _connection_failed() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
 	var reason: String = "Unable to reach Server"
 	var desc: String = "The game instance is unable to reach the server, please check your network connection and try again"
 	

@@ -5,6 +5,7 @@
 [ext_resource type="Environment" uid="uid://lmn1xhxlak3g" path="res://Resources/World Envioments/Morning.Envio.tres" id="2_jxoxp"]
 [ext_resource type="Texture2D" uid="uid://cy8njyvt2bdgs" path="res://Assets/2D/kenney_prototype-textures/PNG/Dark/texture_08.png" id="2_wqv6s"]
 [ext_resource type="PackedScene" uid="uid://3vjhrugabtqb" path="res://Scenes/3D/Decals/Static/streetlight.tscn" id="4_jxoxp"]
+[ext_resource type="PackedScene" uid="uid://b6u8122bw26ej" path="res://grenade.tscn" id="6_ssgg2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jxoxp"]
 albedo_texture = ExtResource("2_wqv6s")
@@ -40,3 +41,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -8)
 
 [node name="Streetlight3" parent="." unique_id=392766126 instance=ExtResource("4_jxoxp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -19)
+
+[node name="Grenade" parent="." unique_id=111983902 instance=ExtResource("6_ssgg2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2523212, 0.099999525, -0.5006795)

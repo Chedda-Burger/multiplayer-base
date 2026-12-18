@@ -22,6 +22,7 @@ MultiplayerManager="*uid://dps2a5kcnfxce"
 
 [display]
 
+window/size/initial_position=Vector2i(-627, 0)
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

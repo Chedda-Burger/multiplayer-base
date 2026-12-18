@@ -7,6 +7,7 @@ var localPlayer: Player
 
 @onready var fpsLabel: Label = $DebugUI/LeftVBoxContainer/FPS
 @onready var idLabel: Label = $DebugUI/LeftVBoxContainer/Id
+@onready var weaponLabel: Label = $DebugUI/LeftVBoxContainer/Weapon
 
 
 @onready var healthBar: ColorRect = $GameUi/Health/HealthBar
@@ -44,7 +45,13 @@ func update_healthbar(newHealth : float, maxHealth : int) -> void:
 	
 	healthBar.material.set_shader_parameter("value", healthPercentage)
 	healthBarLabel.text = healthBarText
-	
-	
+
+func update_segment_count(newCount : int) -> void:
+	healthBar.material.set_shader_parameter("count", newCount)
+
+
 func hit_confirm() -> void:
 	pass
+
+func update_equipped_weapon(newWeapon : String) -> void:
+	weaponLabel.text = newWeapon

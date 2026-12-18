@@ -4,5 +4,12 @@
 
 [resource]
 script = ExtResource("1_61ngt")
-weaponId = null
+damage = 23.0
+shootDist = 100.0
+reloadSpeed = 1.2
+projectilePerShot = 1
+magSize = 12
+loadedAmmo = 13
+weaponGlobalId = 1002
+weaponName = "M191"
 metadata/_custom_type_script = "uid://bdtkof8ycny6c"

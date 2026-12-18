@@ -19,7 +19,7 @@ class_name PlayerOptionSelect extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	join.pressed.connect(_join_game)
-	#_update_options()
+	_update_options()
 	
 
 func _join_game() -> void:

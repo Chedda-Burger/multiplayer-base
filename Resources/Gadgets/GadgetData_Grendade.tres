@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GadgetData" format=3 uid="uid://c0g0lswkvydfa"]
+
+[ext_resource type="PackedScene" uid="uid://b6u8122bw26ej" path="res://grenade.tscn" id="1_rtn4a"]
+[ext_resource type="Script" uid="uid://c4l2gqj5p6i0r" path="res://Scripts/Custom Resources/GadgetData.gd" id="2_ihd45"]
+
+[resource]
+script = ExtResource("2_ihd45")
+type = 1
+gadgetScene = ExtResource("1_rtn4a")
+gadgetName = "Grenade"
+metadata/_custom_type_script = "uid://c4l2gqj5p6i0r"

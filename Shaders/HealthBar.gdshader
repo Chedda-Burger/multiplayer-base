@@ -50,9 +50,11 @@ void fragment() {
 	vec2 uv = UV;
 	
 	// Shear
-	float angle = 1.571 + (shear_angle * PI / 4.0);
-	float shear_value = cos(angle) / sin(angle);
-	float shear = shear_value * uv.y;
+	
+	
+	float shear_value = 0.0;
+	float shear = 0.0;
+
 	float bar_count = float(count);
 	float bar_size = 1.0 / bar_count;
 	float separation_width = margin.x * bar_size;
